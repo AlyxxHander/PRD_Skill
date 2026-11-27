@@ -4,9 +4,30 @@ Seluruh perubahan penting pada proyek **Calosa Laptop & Gadget Store (Web Catalo
 
 ---
 
+## [1.1.0] - 2026-11-27
+
+### Pembaruan Blueprint Kategori Produk, Cabang Toko, & Dataset Dummy
+
+Pembaruan ini menyelaraskan tipe data, dataset statis, filter katalog, serta ikon fallback dengan **Product Category Blueprint** terbaru (15 kategori) dan pembaruan nama cabang resmi Calosa Store.
+
+#### Changed
+* **Kontrak Tipe Data (`resources/js/types/catalog.ts`):**
+  * Memperbarui `ProductCategory` dari 4 kategori menjadi **15 kategori resmi**: `Notebook`, `Smartphone`, `Printer`, `Projector`, `Flashdisk`, `Tablet`, `Webcam`, `Smartwatch`, `Accessories`, `Mouse`, `Keyboard`, `Monitor`, `Camera`, `Keyboard Mouse`, dan `Mousepad`.
+  * Memperbarui `StoreBranch` menjadi 3 cabang resmi terbaru: `Calosa Laptop & Gadget Store Gajayana`, `Calosa Laptop & Gadget Store Panjaitan`, dan `Calosa Laptop & Gadget Store Dharmahusada`.
+* **Dataset Produk Statis (`resources/js/data/products.ts`):**
+  * Menyesuaikan konstanta cabang (`BRANCH_PUSAAT`, `BRANCH_SUHAT`, `BRANCH_SURABAYA`) dengan nama cabang resmi terbaru.
+  * Memperbarui distribusi dataset menjadi **26 produk** yang mencakup seluruh 15 kategori baru sambil tetap mempertahankan skenario *edge case* (`imageUrl: null`, `warranty: null`, `description: null`).
+* **Sidebar Filter Katalog (`resources/js/components/FilterSidebar.tsx`):**
+  * Memperbarui daftar `CATEGORIES` agar menampilkan seluruh 15 kategori resmi.
+  * Memperbarui daftar `BRANCHES` beserta label dan alamat lokasi lengkap untuk ketiga cabang baru.
+* **Komponen Gambar Fallback (`resources/js/components/ProductImageFallback.tsx`):**
+  * Menambahkan dan menyesuaikan *switch case* ikon SVG representatif pada `renderCategoryIcon()` untuk seluruh 15 kategori baru (`Notebook`, `Smartphone`, `Tablet`, `Smartwatch`, `Monitor`, `Printer`, `Projector`, `Flashdisk`, `Webcam`, `Camera`, `Mouse`, `Keyboard`, `Keyboard Mouse`, `Mousepad`, dan `Accessories`).
+
+---
+
 ## [1.0.0] - 2026-11-27
 
-### Rilis Perdana (Initial Stable Release) — Implementasi Lengkap Fase 1 s.d. Fase 6
+### Initial Stable Release — Implementasi Lengkap Fase 1 s.d. Fase 6
 
 Rilis versi 1.0.0 menandai penyelesaian penuh seluruh roadmap implementasi web katalog dan komparasi produk Calosa Store berbasis metodologi *Context-Driven Vibe Coding*. Seluruh kriteria penerimaan fungsional (**AC-01 s.d. AC-12**) dan skenario *edge cases* (**TC-01 s.d. TC-07**) telah berhasil diimplementasikan dan diverifikasi tanpa error.
 

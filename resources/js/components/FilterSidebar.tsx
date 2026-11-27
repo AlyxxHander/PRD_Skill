@@ -5,27 +5,38 @@ import { PRODUCTS, BRANCH_PUSAAT, BRANCH_SUHAT, BRANCH_SURABAYA } from '@/data/p
 import { getCategoryCounts, getUniqueBrands } from '@/utils/filterProducts';
 
 const CATEGORIES: ProductCategory[] = [
-  'Laptop',
-  'Komponen PC',
-  'Aksesoris',
-  'Tablet & Wearable',
+  'Notebook',
+  'Smartphone',
+  'Printer',
+  'Projector',
+  'Flashdisk',
+  'Tablet',
+  'Webcam',
+  'Smartwatch',
+  'Accessories',
+  'Mouse',
+  'Keyboard',
+  'Monitor',
+  'Camera',
+  'Keyboard Mouse',
+  'Mousepad',
 ];
 
 const BRANCHES: { id: StoreBranch; label: string; location: string }[] = [
   {
     id: BRANCH_PUSAAT,
-    label: 'Calosa Malang - Pusat',
-    location: 'Jl. Mayjen Panjaitan',
+    label: 'Calosa Laptop & Gadget Store Gajayana',
+    location: 'Jl. Gajayana No.689, Dinoyo, Kec. Lowokwaru, Kota Malang',
   },
   {
     id: BRANCH_SUHAT,
-    label: 'Calosa Malang - Soekarno Hatta',
-    location: 'Kawasan Bisnis Soekarno Hatta',
+    label: 'Calosa Laptop & Gadget Store Panjaitan',
+    location: 'Jl. Mayjend Panjaitan No.111A, Penanggungan, Kec. Klojen, Kota Malang',
   },
   {
     id: BRANCH_SURABAYA,
-    label: 'Calosa Surabaya - Hi-Tech Mall',
-    location: 'Kusuma Bangsa, Hi-Tech Mall',
+    label: 'Calosa Laptop & Gadget Store Dharmahusada',
+    location: 'Jl. Dharmahusada Indah No.17, Mulyorejo, Kota Surabaya',
   },
 ];
 
@@ -197,7 +208,7 @@ export const FilterSidebar: React.FC = () => {
           <h4 className="text-xs font-bold text-slate-900 uppercase tracking-wider">
             Merek
           </h4>
-          <div className="space-y-2 max-h-50 overflow-y-auto px-1">
+          <div className="space-y-2 max-h-50 overflow-y-auto pl-1 grid grid-cols-1 md:grid-cols-2">
             {uniqueBrands.map((brand) => {
               const isChecked = filters.selectedBrands.includes(brand);
               return (

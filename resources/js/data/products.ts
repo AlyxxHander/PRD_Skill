@@ -1,23 +1,23 @@
 import { Product } from '@/types/catalog';
 
-export const BRANCH_PUSAAT = 'Calosa Malang - Pusat (Mayjen Panjaitan)';
-export const BRANCH_SUHAT = 'Calosa Malang - Soekarno Hatta';
-export const BRANCH_SURABAYA = 'Calosa Surabaya - Hi-Tech Mall';
+export const BRANCH_PUSAAT = 'Calosa Laptop & Gadget Store Gajayana';
+export const BRANCH_SUHAT = 'Calosa Laptop & Gadget Store Panjaitan';
+export const BRANCH_SURABAYA = 'Calosa Laptop & Gadget Store Dharmahusada';
 
 export const PRODUCTS: Product[] = [
-  // --- KATEGORI 1: LAPTOP (4 Produk) ---
+  // --- KATEGORI: NOTEBOOK (4 Produk) ---
   {
     id: 1,
     slug: 'asus-rog-zephyrus-g14-ga403',
     name: 'ASUS ROG Zephyrus G14 OLED GA403UI',
     brand: 'ASUS',
-    category: 'Laptop',
-    subCategory: 'Gaming Laptop',
+    category: 'Notebook',
+    subCategory: 'Gaming Notebook',
     price: 33999000,
     branches: [BRANCH_PUSAAT, BRANCH_SUHAT],
     imageUrl: 'https://images.unsplash.com/photo-1593642632823-8f785ba67e45?w=600&q=80',
     warranty: '2 Tahun Garansi Resmi ASUS Indonesia + 1 Tahun ASUS Perfect Warranty',
-    description: 'Laptop gaming ultra tipis dengan layar OLED 3K 120Hz dan prosesor AMD Ryzen 9 8945HS serta NVIDIA GeForce RTX 4070.',
+    description: 'Notebook gaming ultra tipis dengan layar OLED 3K 120Hz dan prosesor AMD Ryzen 9 8945HS serta NVIDIA GeForce RTX 4070.',
     highlightSpecs: ['Ryzen 9 8945HS', 'RTX 4070 8GB', '32GB LPDDR5X / 1TB SSD'],
     specs: {
       'Prosesor': 'AMD Ryzen 9 8945HS (8 Core, hingga 5.2 GHz)',
@@ -34,13 +34,13 @@ export const PRODUCTS: Product[] = [
     slug: 'lenovo-loq-15iax9-intel-i5',
     name: 'Lenovo LOQ 15IAX9 Intel Core i5-12450HX',
     brand: 'Lenovo',
-    category: 'Laptop',
-    subCategory: 'Gaming Laptop',
+    category: 'Notebook',
+    subCategory: 'Gaming Notebook',
     price: 11499000,
     branches: [BRANCH_PUSAAT, BRANCH_SURABAYA],
     imageUrl: 'https://images.unsplash.com/photo-1603302576837-37561b2e2302?w=600&q=80',
     warranty: '2 Tahun Garansi Resmi Lenovo Premium Care',
-    description: 'Laptop gaming entry-level bertenaga Intel Core Gen 12 dengan kartu grafis RTX 3050 6GB GDDR6 untuk kebutuhan produktivitas dan gaming.',
+    description: 'Notebook gaming entry-level bertenaga Intel Core Gen 12 dengan kartu grafis RTX 3050 6GB GDDR6 untuk kebutuhan produktivitas dan gaming.',
     highlightSpecs: ['Core i5-12450HX', 'RTX 3050 6GB', '12GB DDR5 / 512GB SSD'],
     specs: {
       'Prosesor': 'Intel Core i5-12450HX (8 Core, 12 Thread, hingga 4.4 GHz)',
@@ -57,7 +57,7 @@ export const PRODUCTS: Product[] = [
     slug: 'acer-aspire-lite-14-al14-31p',
     name: 'Acer Aspire Lite 14 AL14-31P Intel N100',
     brand: 'Acer',
-    category: 'Laptop',
+    category: 'Notebook',
     subCategory: 'Ultrabook',
     price: 4999000,
     branches: [BRANCH_SUHAT, BRANCH_SURABAYA],
@@ -80,13 +80,13 @@ export const PRODUCTS: Product[] = [
     slug: 'apple-macbook-air-m3-13-inch',
     name: 'Apple MacBook Air 13 inci M3 Chip 2024',
     brand: 'Apple',
-    category: 'Laptop',
+    category: 'Notebook',
     subCategory: 'Ultrabook',
     price: 17999000,
     branches: [BRANCH_PUSAAT, BRANCH_SUHAT, BRANCH_SURABAYA],
     imageUrl: 'https://images.unsplash.com/photo-1517336714731-489689fd1ca8?w=600&q=80',
     warranty: null, // TC-02: Null Warranty
-    description: 'Laptop super tipis dan cepat dengan chip Apple M3, daya tahan baterai hingga 18 jam, dan layar Liquid Retina memukau.',
+    description: 'Notebook super tipis dan cepat dengan chip Apple M3, daya tahan baterai hingga 18 jam, dan layar Liquid Retina memukau.',
     highlightSpecs: ['Apple M3 8-Core', '8GB Unified Memory', '256GB SSD Storage'],
     specs: {
       'Prosesor': 'Apple M3 chip (8-core CPU, 16-core Neural Engine)',
@@ -99,13 +99,13 @@ export const PRODUCTS: Product[] = [
     },
   },
 
-  // --- KATEGORI 2: KOMPONEN PC (4 Produk) ---
+  // --- KATEGORI: ACCESSORIES - KOMPONEN & UPGRADE PC (4 Produk) ---
   {
     id: 5,
     slug: 'kingston-fury-beast-ddr4-16gb-kit',
     name: 'Kingston FURY Beast DDR4 3200MHz 16GB (2x8GB)',
     brand: 'Kingston',
-    category: 'Komponen PC',
+    category: 'Accessories',
     subCategory: 'RAM Komputer',
     price: 685000,
     branches: [BRANCH_PUSAAT, BRANCH_SURABAYA],
@@ -126,7 +126,7 @@ export const PRODUCTS: Product[] = [
     slug: 'samsung-990-pro-nvme-1tb',
     name: 'Samsung 990 PRO PCIe 4.0 NVMe M.2 SSD 1TB',
     brand: 'Samsung',
-    category: 'Komponen PC',
+    category: 'Accessories',
     subCategory: 'Storage SSD',
     price: 1850000,
     branches: [BRANCH_PUSAAT, BRANCH_SUHAT],
@@ -147,7 +147,7 @@ export const PRODUCTS: Product[] = [
     slug: 'msi-geforce-rtx-4060-ventus-2x-black',
     name: 'MSI GeForce RTX 4060 VENTUS 2X Black 8G OC',
     brand: 'MSI',
-    category: 'Komponen PC',
+    category: 'Accessories',
     subCategory: 'VGA / Kartu Grafis',
     price: 4950000,
     branches: [BRANCH_SUHAT],
@@ -168,7 +168,7 @@ export const PRODUCTS: Product[] = [
     slug: 'corsair-rm750e-750w-gold-modular',
     name: 'Corsair RMe Series RM750e 750W 80+ Gold Modular',
     brand: 'Corsair',
-    category: 'Komponen PC',
+    category: 'Accessories',
     subCategory: 'Power Supply',
     price: 1720000,
     branches: [BRANCH_PUSAAT, BRANCH_SURABAYA],
@@ -185,14 +185,14 @@ export const PRODUCTS: Product[] = [
     },
   },
 
-  // --- KATEGORI 3: AKSESORIS (4 Produk) ---
+  // --- KATEGORI: MOUSE (1 Produk) ---
   {
     id: 9,
     slug: 'logitech-g502-hero-high-performance-mouse',
     name: 'Logitech G502 HERO High Performance Gaming Mouse',
     brand: 'Logitech',
-    category: 'Aksesoris',
-    subCategory: 'Mouse',
+    category: 'Mouse',
+    subCategory: 'Gaming Mouse',
     price: 689000,
     branches: [BRANCH_PUSAAT, BRANCH_SUHAT, BRANCH_SURABAYA],
     imageUrl: 'https://images.unsplash.com/photo-1615663245857-ac93bb7c39e7?w=600&q=80',
@@ -202,18 +202,20 @@ export const PRODUCTS: Product[] = [
     specs: {
       'Sensor': 'HERO 25K (Optik)',
       'Resolusi': '100 – 25.600 DPI',
-      'Koneksi': 'Kabel USB Braided (2.1 meter)',
+      'Konektivitas': 'Kabel USB Braided (2.1 meter)',
       'Pencahayaan': 'RGB LIGHTSYNC 1 Zona',
       'Berat Fisik': '121 gram (mouse saja)',
     },
   },
+
+  // --- KATEGORI: KEYBOARD (1 Produk) ---
   {
     id: 10,
     slug: 'razer-blackwidow-v4-tenkeyless',
     name: 'Razer BlackWidow V4 X Mechanical Gaming Keyboard',
     brand: 'Razer',
-    category: 'Aksesoris',
-    subCategory: 'Keyboard',
+    category: 'Keyboard',
+    subCategory: 'Mechanical Keyboard',
     price: 1899000,
     branches: [BRANCH_PUSAAT, BRANCH_SUHAT],
     imageUrl: 'https://images.unsplash.com/photo-1595225476474-87563907a212?w=600&q=80',
@@ -228,12 +230,14 @@ export const PRODUCTS: Product[] = [
       'Peredam Suara': 'Busa peredam suara PCB terpasang',
     },
   },
+
+  // --- KATEGORI: ACCESSORIES - CHARGER & AUDIO (2 Produk) ---
   {
     id: 11,
     slug: 'ugreen-nexode-65w-gan-fast-charger',
     name: 'UGREEN Nexode 65W GaN Fast Charger 3-Port Type-C',
     brand: 'UGREEN',
-    category: 'Aksesoris',
+    category: 'Accessories',
     subCategory: 'Charger & Power Adapter',
     price: 349000,
     branches: [BRANCH_SURABAYA],
@@ -254,7 +258,7 @@ export const PRODUCTS: Product[] = [
     slug: 'fantech-sonar-gs202-rgb-gaming-speaker',
     name: 'Fantech Sonar GS202 Sakura Edition USB Speaker',
     brand: 'Fantech',
-    category: 'Aksesoris',
+    category: 'Accessories',
     subCategory: 'Audio & Speaker',
     price: 115000,
     branches: [BRANCH_PUSAAT, BRANCH_SUHAT],
@@ -271,20 +275,20 @@ export const PRODUCTS: Product[] = [
     },
   },
 
-  // --- KATEGORI 4: TABLET & WEARABLE (4 Produk) ---
+  // --- KATEGORI: TABLET (2 Produk) ---
   {
     id: 13,
     slug: 'xiaomi-pad-6-8gb-256gb-gravity-gray',
     name: 'Xiaomi Pad 6 8GB/256GB Snapdragon 870',
     brand: 'Xiaomi',
-    category: 'Tablet & Wearable',
-    subCategory: 'Tablet Android',
+    category: 'Tablet',
+    subCategory: 'Android Tablet',
     price: 4999000,
     branches: [BRANCH_PUSAAT, BRANCH_SUHAT, BRANCH_SURABAYA],
     imageUrl: 'https://images.unsplash.com/photo-1544244015-0df4b3ffc6b0?w=600&q=80',
     warranty: '15 Bulan Garansi Resmi Xiaomi Indonesia',
     description: 'Tablet kerja dan hiburan dengan layar 11 inci WQHD+ 144Hz, prosesor kencang Snapdragon 870, dan 4 speaker stereo Dolby Atmos.',
-    highlightSpecs: ['Snapdragon 870 5G', 'Layar 11" 144Hz 2.8K', 'Baterai 8840mAh 33W Fast Charge'],
+    highlightSpecs: ['Snapdragon 870', 'Layar 11" 144Hz 2.8K', 'Baterai 8840mAh 33W Fast Charge'],
     specs: {
       'Prosesor': 'Qualcomm Snapdragon 870 (Octa-core hingga 3.2 GHz)',
       'Memori & Storage': '8GB RAM LPDDR5 / 256GB UFS 3.1',
@@ -292,6 +296,7 @@ export const PRODUCTS: Product[] = [
       'Kamera': 'Belakang 13MP / Depan 8MP',
       'Kapasitas Baterai': '8840 mAh (Pengisian daya 33 Watt)',
       'Bobot': '490 gram',
+      'Dukungan Stylus': 'Xiaomi Smart Pen (Generasi ke-2)',
     },
   },
   {
@@ -299,8 +304,8 @@ export const PRODUCTS: Product[] = [
     slug: 'apple-ipad-10th-generation-wi-fi-64gb',
     name: 'Apple iPad Generasi ke-10 Wi-Fi 64GB',
     brand: 'Apple',
-    category: 'Tablet & Wearable',
-    subCategory: 'Tablet iOS',
+    category: 'Tablet',
+    subCategory: 'iPadOS Tablet',
     price: 5899000,
     branches: [BRANCH_PUSAAT, BRANCH_SURABAYA],
     imageUrl: 'https://images.unsplash.com/photo-1561154464-82e9adf32764?w=600&q=80',
@@ -308,33 +313,36 @@ export const PRODUCTS: Product[] = [
     description: 'iPad all-screen berlayar Liquid Retina 10.9 inci bertenaga chip A14 Bionic dengan konektivitas USB-C cepat dan kamera depan lanskap 12MP.',
     highlightSpecs: ['A14 Bionic Chip', 'Layar Liquid Retina 10.9"', 'Port USB Type-C'],
     specs: {
-      'Chipset': 'Apple A14 Bionic (6-core CPU, 4-core GPU, 16-core Neural Engine)',
-      'Penyimpanan': '64GB',
+      'Prosesor': 'Apple A14 Bionic (6-core CPU, 4-core GPU, 16-core Neural Engine)',
+      'Memori & Storage': '4GB RAM / 64GB Internal Storage',
       'Layar': '10.9 inci Liquid Retina LED IPS 2360 x 1640 piksel',
-      'Kamera': 'Kamera Depan Ultra Wide 12MP Lanskap / Belakang 12MP Wide',
-      'Keamanan': 'Touch ID pada tombol atas',
-      'Dukungan Stylus': 'Apple Pencil (generasi ke-1 via adaptor / USB-C)',
+      'Kamera': 'Belakang 12MP Wide / Depan Ultra Wide 12MP Lanskap',
+      'Kapasitas Baterai': '28.6 watt-hour (Hingga 10 jam penggunaan Wi-Fi)',
+      'Bobot': '477 gram',
+      'Dukungan Stylus': 'Apple Pencil (Generasi ke-1 & USB-C)',
     },
   },
+
+  // --- KATEGORI: SMARTWATCH (2 Produk) ---
   {
     id: 15,
     slug: 'samsung-galaxy-watch-6-40mm-bluetooth',
     name: 'Samsung Galaxy Watch6 40mm Bluetooth Smartwatch',
     brand: 'Samsung',
-    category: 'Tablet & Wearable',
-    subCategory: 'Smartwatch',
+    category: 'Smartwatch',
+    subCategory: 'Wear OS Smartwatch',
     price: 3299000,
     branches: [BRANCH_SUHAT, BRANCH_SURABAYA],
     imageUrl: 'https://images.unsplash.com/photo-1508685096489-7aacd43bd3b1?w=600&q=80',
     warranty: '1 Tahun Garansi Resmi Samsung Electronics Indonesia',
     description: 'Jam tangan pintar pendamping kesehatan harian dengan bezel lebih tipis, layar Sapphire Crystal tahan gores, dan pemantau kualitas tidur canggih.',
-    highlightSpecs: ['Layar Sapphire Crystal Super AMOLED', 'Sensor BioActive 3-in-1', 'Sistem Operasi Wear OS Powered by Samsung'],
+    highlightSpecs: ['Layar Sapphire Crystal Super AMOLED', 'Sensor BioActive 3-in-1', 'Sistem Operasi Wear OS'],
     specs: {
-      'Ukuran Case': '40mm Armor Aluminum case',
+      'Dimensi & Bobot': '38.8 x 40.4 x 9.0 mm (Case 40mm), bobot 28.7 gram',
       'Layar': '1.3 inci Super AMOLED (432 x 432 piksel)',
       'Ketahanan Air': '5ATM + IP68 / MIL-STD-810H',
-      'Kapasitas Baterai': '300 mAh (Pengisian Cepat Nirkabel)',
-      'Konektivitas': 'Bluetooth 5.3, Wi-Fi 2.4GHz & 5GHz, NFC, GPS',
+      'Baterai & Pengisian': '300 mAh (Pengisian Cepat Nirkabel)',
+      'Konektivitas & Kompatibilitas': 'Bluetooth 5.3, Wi-Fi 2.4GHz & 5GHz, NFC, GPS (Android 10.0+)',
     },
   },
   {
@@ -342,7 +350,7 @@ export const PRODUCTS: Product[] = [
     slug: 'huawei-band-9-smartband-lightweight',
     name: 'HUAWEI Band 9 Smartband Ultra-Thin Design',
     brand: 'Huawei',
-    category: 'Tablet & Wearable',
+    category: 'Smartwatch',
     subCategory: 'Smartband',
     price: 499000,
     branches: [BRANCH_PUSAAT, BRANCH_SUHAT],
@@ -352,10 +360,10 @@ export const PRODUCTS: Product[] = [
     highlightSpecs: ['Bodi Tipis 8.99mm & 14 gram', 'Layar AMOLED 1.47"', 'Baterai Tahan Hingga 14 Hari'],
     specs: {
       'Dimensi & Bobot': '43.45 x 24.86 x 8.99 mm, bobot 14 gram (tanpa strap)',
-      'Layar': '1.47 inci AMOLED 194 x 368 piksel',
-      'Tahan Air': '5 ATM (Tahan air hingga kedalaman 50 meter)',
-      'Kompatibilitas': 'Android 8.0+ atau iOS 13.0+',
-      'Pengisian Daya': 'Port pengisian daya magnetik (Fast Charging)',
+      'Layar': '1.47 inci AMOLED (194 x 368 piksel)',
+      'Ketahanan Air': '5 ATM (Tahan air hingga kedalaman 50 meter)',
+      'Baterai & Pengisian': 'Tahan hingga 14 hari (Pengisian daya magnetik Fast Charging)',
+      'Konektivitas & Kompatibilitas': 'Bluetooth 5.0 BLE (Android 8.0+ & iOS 13.0+)',
     },
   },
-];  
+];
