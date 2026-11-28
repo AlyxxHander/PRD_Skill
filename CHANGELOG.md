@@ -4,11 +4,27 @@ Seluruh perubahan penting pada proyek **Calosa Laptop & Gadget Store (Web Catalo
 
 ---
 
+## [1.1.2] - 2026-11-29
+
+### Added
+
+* **Laporan Hasil Overview Perbandingan (`hasil_laporan_overview_prd_skill.md`):**
+  * Membuat dokumentasi laporan hasil overview.
+
+---
+
 ## [1.1.1] - 2026-11-28
 
 ### Changed
 * **Dataset Produk Statis (`resources/js/data/products.ts`):**
   * Memperbarui distribusi dataset menjadi **26 produk** yang mencakup seluruh 15 kategori baru sambil tetap mempertahankan skenario *edge case* (`imageUrl: null`, `warranty: null`, `description: null`).
+
+## [1.1.1] - 2026-11-28
+
+### Changed
+* **Dataset Produk Statis (`resources/js/data/products.ts`):**
+  * Memperbarui distribusi dataset menjadi **26 produk** yang mencakup seluruh 15 kategori baru sambil tetap mempertahankan skenario *edge case* (`imageUrl: null`, `warranty: null`, `description: null`).
+
 
 ---
 
