@@ -4,6 +4,14 @@ Seluruh perubahan penting pada proyek **Calosa Laptop & Gadget Store (Web Catalo
 
 ---
 
+## [1.1.1] - 2026-11-28
+
+### Changed
+* **Dataset Produk Statis (`resources/js/data/products.ts`):**
+  * Memperbarui distribusi dataset menjadi **26 produk** yang mencakup seluruh 15 kategori baru sambil tetap mempertahankan skenario *edge case* (`imageUrl: null`, `warranty: null`, `description: null`).
+
+---
+
 ## [1.1.0] - 2026-11-27
 
 ### Pembaruan Blueprint Kategori Produk, Cabang Toko, & Dataset Dummy
