@@ -6,6 +6,17 @@ Seluruh perubahan penting pada proyek **Calosa Laptop & Gadget Store (Web Catalo
 
 ## [1.1.2] - 2026-11-29
 
+### Changes
+
+- Menambahkan konfigurasi Vercel serverless deployment
+  - Membuat file `.vercelignore`.
+  - Membuat file `vercel.json`.
+  - Membuat file `api/index.php`.
+
+---
+
+## [1.1.2] - 2026-11-29
+
 ### Added
 
 * **Laporan Hasil Overview Perbandingan (`hasil_laporan_overview_prd_skill.md`):**
