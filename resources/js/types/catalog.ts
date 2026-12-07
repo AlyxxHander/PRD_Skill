@@ -78,4 +78,8 @@ export interface CatalogContextType {
   toast: ToastMessage | null;
   showToast: (text: string, type?: 'info' | 'warning' | 'success') => void;
   dismissToast: () => void;
+
+  // State Pagination
+  currentPage: number;
+  setCurrentPage: (page: number) => void;
 }

@@ -4,6 +4,14 @@ Seluruh perubahan penting pada proyek **Calosa Laptop & Gadget Store (Web Catalo
 
 ---
 
+## [1.1.5] - 2026-12-07
+
+### Changes
+
+- Menambahkan fitur pagination pada halaman katalog
+
+---
+
 ## [1.1.4] - 2026-12-07
 
 ### Changes

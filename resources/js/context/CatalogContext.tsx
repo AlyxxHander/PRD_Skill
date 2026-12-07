@@ -79,9 +79,13 @@ export const CatalogProvider: React.FC<{ children: ReactNode; initialQuery?: str
     return () => clearTimeout(timer);
   }, [toast]);
 
+  // State Pagination
+  const [currentPage, setCurrentPage] = useState<number>(1);
+
   // Handler Modifikasi Filter
   const setSearchQuery = (query: string) => {
     setFilters((prev) => ({ ...prev, searchQuery: query }));
+    setCurrentPage(1);
   };
 
   const toggleCategory = (category: ProductCategory) => {
@@ -94,6 +98,7 @@ export const CatalogProvider: React.FC<{ children: ReactNode; initialQuery?: str
           : [...prev.selectedCategories, category],
       };
     });
+    setCurrentPage(1);
   };
 
   const toggleBranch = (branch: StoreBranch) => {
@@ -106,6 +111,7 @@ export const CatalogProvider: React.FC<{ children: ReactNode; initialQuery?: str
           : [...prev.selectedBranches, branch],
       };
     });
+    setCurrentPage(1);
   };
 
   const toggleBrand = (brand: string) => {
@@ -118,18 +124,22 @@ export const CatalogProvider: React.FC<{ children: ReactNode; initialQuery?: str
           : [...prev.selectedBrands, brand],
       };
     });
+    setCurrentPage(1);
   };
 
   const setMinPrice = (price: number | null) => {
     setFilters((prev) => ({ ...prev, minPrice: price }));
+    setCurrentPage(1);
   };
 
   const setMaxPrice = (price: number | null) => {
     setFilters((prev) => ({ ...prev, maxPrice: price }));
+    setCurrentPage(1);
   };
 
   const setSortBy = (sort: SortOption) => {
     setFilters((prev) => ({ ...prev, sortBy: sort }));
+    setCurrentPage(1);
   };
 
   const resetFilters = () => {
@@ -137,6 +147,7 @@ export const CatalogProvider: React.FC<{ children: ReactNode; initialQuery?: str
       ...initialFilters,
       searchQuery: '',
     });
+    setCurrentPage(1);
   };
 
   const removeFilterChip = (
@@ -168,6 +179,7 @@ export const CatalogProvider: React.FC<{ children: ReactNode; initialQuery?: str
           return prev;
       }
     });
+    setCurrentPage(1);
   };
 
   // Handler Compare (Maksimal 3 Produk)
@@ -223,6 +235,8 @@ export const CatalogProvider: React.FC<{ children: ReactNode; initialQuery?: str
         toast,
         showToast,
         dismissToast,
+        setCurrentPage,
+        currentPage
       }}
     >
       {children}

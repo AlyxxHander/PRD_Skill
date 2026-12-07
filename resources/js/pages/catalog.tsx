@@ -6,14 +6,26 @@ import { useCatalog } from '@/context/CatalogContext';
 import { FilterSidebar } from '@/components/FilterSidebar';
 import { ActiveFilterChips } from '@/components/ActiveFilterChips';
 import { ProductCard } from '@/components/ProductCard';
+import Pagination from '@/components/Pagination';
+
+const ITEMS_PER_PAGE = 12;
 
 export default function Catalog() {
-  const { filters, resetFilters } = useCatalog();
+  const { filters, resetFilters, currentPage, setCurrentPage } = useCatalog();
 
-  // Eksekusi penyaringan & pengurutan realtime
+  // 1. Eksekusi penyaringan & pengurutan realtime
   const filteredProducts = useMemo(() => {
     return filterProducts(PRODUCTS, filters);
   }, [filters]);
+
+  // 2. Hitung metadata pagination & potong data (12 produk per halaman)
+  const totalPages = Math.max(1, Math.ceil(filteredProducts.length / ITEMS_PER_PAGE));
+  const safePage = Math.min(currentPage, totalPages);
+
+  const paginatedProducts = useMemo(() => {
+    const startIndex = (safePage - 1) * ITEMS_PER_PAGE;
+    return filteredProducts.slice(startIndex, startIndex + ITEMS_PER_PAGE);
+  }, [filteredProducts, safePage]);
 
   return (
     <>
@@ -45,13 +57,23 @@ export default function Catalog() {
             {/* Active Filter Chips & Bar Sortir */}
             <ActiveFilterChips totalResults={filteredProducts.length} />
 
-            {/* Grid Produk atau Empty State */}
-            {filteredProducts.length > 0 ? (
-              <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4 gap-5">
-                {filteredProducts.map((product) => (
-                  <ProductCard key={product.id} product={product} />
-                ))}
-              </div>
+            {paginatedProducts.length > 0 ? (
+              <>
+                <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4 gap-5">
+                  {paginatedProducts.map((product) => (
+                    <ProductCard key={product.id} product={product} />
+                  ))}
+                </div>
+
+                {/* Komponen Pagination */}
+                <Pagination
+                  currentPage={safePage}
+                  totalPages={totalPages}
+                  totalItems={filteredProducts.length}
+                  itemsPerPage={ITEMS_PER_PAGE}
+                  onPageChange={setCurrentPage}
+                />
+              </>
             ) : (
               /* Empty State Informatif (AC-12) */
               <div className="bg-white rounded-3xl border border-slate-200 p-12 text-center max-w-xl mx-auto space-y-4 my-8 shadow-sm">
