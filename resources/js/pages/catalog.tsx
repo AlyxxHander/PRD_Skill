@@ -21,7 +21,7 @@ export default function Catalog() {
 
       <div className="w-full">
         {/* Banner Sederhana Desktop */}
-        <div className="mb-6 bg-gradient-to-r from-blue-700 via-indigo-700 to-slate-900 rounded-3xl p-6 md:p-8 text-white shadow-sm flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+        <div className="mb-6 bg-linear-to-r from-blue-700 via-indigo-700 to-slate-900 rounded-3xl p-6 md:p-8 text-white shadow-sm flex flex-col md:flex-row md:items-center md:justify-between gap-4">
           <div>
             <span className="text-xs font-bold uppercase tracking-wider text-blue-200">
               Calosa Laptop & Gadget Store

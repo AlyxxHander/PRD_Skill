@@ -4,7 +4,24 @@ Seluruh perubahan penting pada proyek **Calosa Laptop & Gadget Store (Web Catalo
 
 ---
 
-## [1.1.2] - 2026-11-29
+## [1.1.4] - 2026-12-07
+
+### Changes
+
+- Menambahkan icon pada setiap tombol action menggunakan Lucide Icon
+- Memperbaiki style CSS
+  - Memperbaiki style tailwind css yang mengakibatkan warning
+  - Meningkatkan ketebalan border
+  - Mengubah cursor menjadi pointer
+  - Mengubah warna border menjadi lebih tajam
+  - Mengubah warna background menjadi lebih tajam
+  - Mengubah warna teks menjadi lebih tajam 
+  - Memperbaiki ukuran height dari footer
+- Menghapus location dari cabang pada `FilterSidebar.tsx`
+
+---
+
+## [1.1.3] - 2026-11-29
 
 ### Changes
 

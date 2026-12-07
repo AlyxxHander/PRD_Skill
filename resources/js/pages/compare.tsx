@@ -3,6 +3,7 @@ import { Head, Link } from '@inertiajs/react';
 import { useCatalog } from '@/context/CatalogContext';
 import { PRODUCTS } from '@/data/products';
 import { CompareTable } from '@/components/CompareTable';
+import { RotateCw } from 'lucide-react';
 
 export default function Compare() {
   const { compareIds, clearCompare } = useCatalog();
@@ -50,9 +51,12 @@ export default function Compare() {
               <button
                 type="button"
                 onClick={clearCompare}
-                className="px-4 py-2.5 text-xs font-bold bg-red-50 hover:bg-red-100 text-red-600 rounded-xl transition-colors"
+                className="px-4 py-2.5 text-xs font-bold bg-red-50 hover:bg-red-100 text-red-600 rounded-xl transition-colors cursor-pointer"
               >
-                Reset Semua
+                <div className="flex items-center gap-2">
+                  <RotateCw className="size-4" />
+                  Reset Semua
+                </div>
               </button>
             )}
           </div>

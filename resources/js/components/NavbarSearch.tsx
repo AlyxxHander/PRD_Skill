@@ -182,7 +182,7 @@ export const NavbarSearch: React.FC = () => {
           <button
             type="button"
             onClick={handleClear}
-            className="absolute right-3 p-1 text-slate-400 hover:text-slate-600 rounded-md transition-colors"
+            className="absolute right-3 p-1 text-slate-400 hover:text-slate-600 rounded-md transition-colors cursor-pointer"
             aria-label="Kosongkan pencarian"
           >
             <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -211,7 +211,7 @@ export const NavbarSearch: React.FC = () => {
                           key={keyword}
                           type="button"
                           onClick={() => handleSelectKeyword(keyword)}
-                          className={`w-full flex items-center gap-2.5 px-3 py-2 text-xs font-medium rounded-xl text-left transition-colors ${isFocused ? 'bg-blue-50 text-blue-700' : 'text-slate-700 hover:bg-slate-50'
+                          className={`w-full flex items-center gap-2.5 px-3 py-2 text-xs font-medium rounded-xl text-left transition-colors cursor-pointer ${isFocused ? 'bg-white text-blue-700' : 'text-slate-700 hover:bg-blue-100/60'
                             }`}
                         >
                           <svg className="w-3.5 h-3.5 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -241,7 +241,7 @@ export const NavbarSearch: React.FC = () => {
                           key={product.id}
                           type="button"
                           onClick={() => handleSelectProduct(product)}
-                          className={`w-full flex items-center gap-3 p-2 rounded-xl text-left transition-colors ${isFocused ? 'bg-blue-50' : 'hover:bg-slate-50'
+                          className={`w-full flex items-center gap-3 p-2 rounded-xl text-left transition-colors cursor-pointer ${isFocused ? 'bg-white' : 'hover:bg-blue-100/60'
                             }`}
                         >
                           <ProductImageFallback
@@ -281,9 +281,9 @@ export const NavbarSearch: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => executeSearch(inputValue)}
-                  className={`w-full py-2 px-3 rounded-xl text-xs font-semibold text-center transition-colors flex items-center justify-center gap-1.5 ${focusedIndex === totalNavItems - 1
-                      ? 'bg-blue-700 text-white'
-                      : 'bg-blue-50 text-blue-700 hover:bg-blue-100'
+                  className={`w-full py-2 px-3 rounded-xl text-xs font-semibold text-center transition-colors flex items-center justify-center gap-1.5 cursor-pointer ${focusedIndex === totalNavItems - 1
+                    ? 'bg-blue-700 text-white'
+                    : 'bg-blue-50 text-blue-700 hover:bg-blue-100'
                     }`}
                 >
                   <span>Lihat semua hasil untuk "{inputValue}"</span>

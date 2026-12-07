@@ -43,7 +43,7 @@ const ToastContainer: React.FC = () => {
 
 const StoreLayoutContent: React.FC<{ children: ReactNode }> = ({ children }) => {
   return (
-    <div className="min-h-screen bg-slate-50 text-slate-900 flex flex-col font-sans antialiased selection:bg-blue-600 selection:text-white pb-20 sm:pb-24">
+    <div className="min-h-screen bg-slate-50 text-slate-900 flex flex-col font-sans antialiased selection:bg-blue-600 selection:text-white">
       {/* Toast Notification Container */}
       <ToastContainer />
 
@@ -51,7 +51,7 @@ const StoreLayoutContent: React.FC<{ children: ReactNode }> = ({ children }) => 
       <Navbar />
 
       {/* Main Content Slot (Children dari Tiap Page) */}
-      <main className="flex-1 w-full max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-6">
+      <main className="flex-1 w-full max-w-360 mx-auto px-4 sm:px-6 lg:px-8 py-6">
         {children}
       </main>
 
@@ -59,8 +59,8 @@ const StoreLayoutContent: React.FC<{ children: ReactNode }> = ({ children }) => 
       <FloatingCompareBar />
 
       {/* Footer Toko */}
-      <footer className="w-full border-t border-slate-200 bg-white py-6 mt-auto">
-        <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 gap-2">
+      <footer className="w-full border-t-2 border-slate-300 bg-white py-6 mt-auto">
+        <div className="max-w-360 mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 gap-2">
           <p>© 2026 Calosa Laptop & Gadget Store. Katalog & Pengalaman Perbandingan Produk.</p>
           <p>Malang Pusat • Malang Suhat • Surabaya Hi-Tech Mall</p>
         </div>

@@ -4,6 +4,7 @@ import { useCatalog } from '@/context/CatalogContext';
 import { PRODUCTS } from '@/data/products';
 import { ProductImageFallback } from '@/components/ProductImageFallback';
 import { formatRupiah } from '@/utils/formatters';
+import { RotateCw } from 'lucide-react';
 
 export const FloatingCompareBar: React.FC = () => {
   const { compareIds, removeFromCompare, clearCompare } = useCatalog();
@@ -87,9 +88,12 @@ export const FloatingCompareBar: React.FC = () => {
           <button
             type="button"
             onClick={clearCompare}
-            className="text-xs font-medium text-slate-400 hover:text-white transition-colors underline-offset-4 hover:underline px-2"
+            className="text-xs font-medium text-red-600 hover:text-red-700 transition-colors underline-offset-4 hover:underline px-2 cursor-pointer"
           >
-            Reset
+            <div className="flex items-center gap-2">
+              <RotateCw className="size-4" />
+              Reset
+            </div>
           </button>
 
           <Link

@@ -3,6 +3,7 @@ import { useCatalog } from '@/context/CatalogContext';
 import { ProductCategory, StoreBranch } from '@/types/catalog';
 import { PRODUCTS, BRANCH_PUSAAT, BRANCH_SUHAT, BRANCH_SURABAYA } from '@/data/products';
 import { getCategoryCounts, getUniqueBrands } from '@/utils/filterProducts';
+import { RotateCw } from 'lucide-react';
 
 const CATEGORIES: ProductCategory[] = [
   'Notebook',
@@ -113,8 +114,8 @@ export const FilterSidebar: React.FC = () => {
     filters.maxPrice !== null;
 
   return (
-    <aside className="w-full lg:w-[280px] shrink-0 space-y-6">
-      <div className="bg-white rounded-2xl border border-slate-200/90 p-5 shadow-sm space-y-6 sticky top-20 max-h-[calc(100vh-6rem)] overflow-y-auto">
+    <aside className="w-full lg:w-70 shrink-0 space-y-6">
+      <div className="bg-white rounded-2xl border-2 border-slate-200/90 p-5 shadow-sm space-y-6 sticky top-20 max-h-[calc(100vh-6rem)] overflow-y-auto">
         {/* Header Filter */}
         <div className="flex items-center justify-between pb-3 border-b border-slate-100">
           <div className="flex items-center gap-2">
@@ -127,9 +128,12 @@ export const FilterSidebar: React.FC = () => {
             <button
               type="button"
               onClick={resetFilters}
-              className="text-xs font-semibold text-blue-600 hover:text-blue-800 transition-colors"
+              className="text-xs font-semibold text-red-600 hover:text-red-700 transition-colors hover:underline cursor-pointer"
             >
-              Reset
+              <div className="flex items-center gap-2">
+                <RotateCw className="size-4" />
+                Reset
+              </div>
             </button>
           )}
         </div>
@@ -193,9 +197,6 @@ export const FilterSidebar: React.FC = () => {
                     <span className={`font-medium ${isChecked ? 'font-bold text-blue-700' : ''}`}>
                       {branch.label}
                     </span>
-                    <span className="text-[10px] text-slate-400">
-                      {branch.location}
-                    </span>
                   </div>
                 </label>
               );
@@ -208,7 +209,7 @@ export const FilterSidebar: React.FC = () => {
           <h4 className="text-xs font-bold text-slate-900 uppercase tracking-wider">
             Merek
           </h4>
-          <div className="space-y-2 max-h-50 overflow-y-auto pl-1 grid grid-cols-1 md:grid-cols-2">
+          <div className="space-y-2 max-h-70 overflow-y-auto pl-1 grid grid-cols-1 md:grid-cols-2">
             {uniqueBrands.map((brand) => {
               const isChecked = filters.selectedBrands.includes(brand);
               return (

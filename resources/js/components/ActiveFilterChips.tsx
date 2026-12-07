@@ -2,6 +2,7 @@ import React from 'react';
 import { useCatalog } from '@/context/CatalogContext';
 import { SortOption } from '@/types/catalog';
 import { formatRupiah } from '@/utils/formatters';
+import { RotateCw, X } from 'lucide-react';
 
 interface ActiveFilterChipsProps {
   totalResults: number;
@@ -34,7 +35,7 @@ export const ActiveFilterChips: React.FC<ActiveFilterChipsProps> = ({ totalResul
     maxPrice !== null;
 
   return (
-    <div className="bg-white p-4 rounded-2xl border border-slate-200/90 shadow-sm space-y-3">
+    <div className="bg-white p-4 rounded-2xl border-2 border-slate-200/90 shadow-sm space-y-3">
       {/* Baris Atas: Informasi Hasil & Kontrol Sortir */}
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
         <div className="flex items-center gap-2">
@@ -76,10 +77,10 @@ export const ActiveFilterChips: React.FC<ActiveFilterChipsProps> = ({ totalResul
               <button
                 type="button"
                 onClick={() => removeFilterChip('category', '') /* Menggunakan setSearchQuery via reset/clear */}
-                className="hover:text-blue-900 ml-0.5"
+                className="hover:text-blue-900 ml-0.5 cursor-pointer"
                 aria-label="Hapus filter pencarian"
               >
-                ×
+                <X className="size-4" />
               </button>
             </span>
           )}
@@ -94,10 +95,10 @@ export const ActiveFilterChips: React.FC<ActiveFilterChipsProps> = ({ totalResul
               <button
                 type="button"
                 onClick={() => removeFilterChip('category', cat)}
-                className="hover:text-slate-900 ml-0.5 text-slate-400 hover:text-slate-600"
+                className="ml-0.5 text-slate-400 hover:text-slate-600 cursor-pointer"
                 aria-label={`Hapus filter kategori ${cat}`}
               >
-                ×
+                <X className="size-4" />
               </button>
             </span>
           ))}
@@ -115,10 +116,10 @@ export const ActiveFilterChips: React.FC<ActiveFilterChipsProps> = ({ totalResul
                 <button
                   type="button"
                   onClick={() => removeFilterChip('branch', branch)}
-                  className="hover:text-emerald-900 ml-0.5 text-emerald-500 hover:text-emerald-700"
+                  className="ml-0.5 text-emerald-500 hover:text-emerald-600 cursor-pointer"
                   aria-label={`Hapus filter cabang ${branch}`}
                 >
-                  ×
+                  <X className="size-4" />
                 </button>
               </span>
             );
@@ -134,10 +135,10 @@ export const ActiveFilterChips: React.FC<ActiveFilterChipsProps> = ({ totalResul
               <button
                 type="button"
                 onClick={() => removeFilterChip('brand', brand)}
-                className="hover:text-indigo-900 ml-0.5 text-indigo-400 hover:text-indigo-600"
+                className="ml-0.5 text-indigo-400 hover:text-indigo-500 cursor-pointer"
                 aria-label={`Hapus filter merek ${brand}`}
               >
-                ×
+                <X className="size-4" />
               </button>
             </span>
           ))}
@@ -156,10 +157,10 @@ export const ActiveFilterChips: React.FC<ActiveFilterChipsProps> = ({ totalResul
                   removeFilterChip('minPrice');
                   removeFilterChip('maxPrice');
                 }}
-                className="hover:text-amber-950 ml-0.5 text-amber-500 hover:text-amber-700"
+                className="ml-0.5 text-amber-500 hover:text-amber-600 cursor-pointer"
                 aria-label="Hapus filter rentang harga"
               >
-                ×
+                <X className="size-4" />
               </button>
             </span>
           )}
@@ -168,9 +169,12 @@ export const ActiveFilterChips: React.FC<ActiveFilterChipsProps> = ({ totalResul
           <button
             type="button"
             onClick={resetFilters}
-            className="text-xs font-semibold text-red-600 hover:text-red-700 hover:underline ml-1"
+            className="text-xs font-semibold text-red-600 hover:text-red-700 hover:underline ml-1 cursor-pointer"
           >
-            Reset Semua Filter
+            <div className="flex items-center gap-2">
+              <RotateCw className="size-4" />
+              Reset Semua Filter
+            </div>
           </button>
         </div>
       )}
