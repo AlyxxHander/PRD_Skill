@@ -16,7 +16,7 @@ export const Navbar: React.FC = () => {
         {/* Sisi Kiri: Logo Calosa Store */}
         <Link
           href="/"
-          className="flex items-center gap-2.5 shrink-0 group focus:outline-none"
+          className="hidden lg:flex items-center gap-2.5 shrink-0 group focus:outline-none"
           aria-label="Kembali ke Beranda Katalog Calosa"
         >
           <div className="w-9 h-9 rounded-xl bg-linear-to-tr from-blue-700 to-indigo-600 flex items-center justify-center text-white shadow-md shadow-blue-500/20 group-hover:scale-105 transition-transform">

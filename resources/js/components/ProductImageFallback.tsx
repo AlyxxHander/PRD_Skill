@@ -149,7 +149,7 @@ export const ProductImageFallback: React.FC<ProductImageFallbackProps> = ({
         aria-label="Gambar belum tersedia"
       >
         {renderCategoryIcon()}
-        <span className="text-[11px] font-medium text-slate-500 text-center leading-tight">
+        <span className="hidden font-medium text-slate-500 text-center leading-tight">
           Gambar belum tersedia
         </span>
       </div>

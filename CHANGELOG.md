@@ -2,7 +2,7 @@
 
 Seluruh perubahan penting pada proyek **Calosa Laptop & Gadget Store (Web Catalog & Comparison Experience)** akan didokumentasikan dalam berkas ini. Format penulisan mengacu pada standar [Keep a Changelog](https://keepachangelog.com/id/1.0.0/).
 
-## [1.1.4] - 2026-12-08
+## [1.2.1] - 2026-12-08
 
 ### Changes
 
@@ -10,9 +10,12 @@ Seluruh perubahan penting pada proyek **Calosa Laptop & Gadget Store (Web Catalo
 - Menambahkan useberry live website tracking snippet untuk melakukan usability testing
 - Menambahkan url query parameters saat filter, search, maupun sort berubah
 - Menambahkan hierarki url query parameters: `search` -> `filter` -> `sort`   
+- Menambahkan fitur dropdown filter untuk menyembunyikan filter agar lebih mobile friendly
+- Menjadikan website kompatibel dengan viewport `768px width` untuk usability testin useBerry
 - Mengupdate `CHANGELOG.md` agar small changes tidak memiliki duplikasi di tanggal yang sama
 - Mengupdate `FilterSidebar.tsx` agar harga minimum dan maksimal diformat menggunakan thousands separator
 - Memperbaiki `CompareTable.tsx` agar lebih mobile friendly
+- Fixing several bugs
 - Menghapus maze live website tracking snippet 
 
 ---
