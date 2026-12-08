@@ -20,17 +20,127 @@ const initialFilters: FilterState = {
   sortBy: 'relevance',
 };
 
+// Helper: Membaca filter awal dari URL Query Parameters
+const parseFiltersFromURL = (defaultQuery = ''): FilterState => {
+  if (typeof window === 'undefined') {
+    return { ...initialFilters, searchQuery: defaultQuery };
+  }
+
+  const params = new URLSearchParams(window.location.search);
+
+  const parseArrayParam = (key: string): string[] => {
+    const raw = params.get(key);
+    if (!raw) return [];
+    return raw
+      .split(',')
+      .map((item) => item.trim())
+      .filter(Boolean);
+  };
+
+  const parseNumberParam = (key: string): number | null => {
+    const raw = params.get(key);
+    if (!raw) return null;
+    const parsed = parseInt(raw, 10);
+    return !isNaN(parsed) && parsed >= 0 ? parsed : null;
+  };
+
+  return {
+    searchQuery: params.get('q') ?? defaultQuery,
+    selectedCategories: parseArrayParam('categories') as ProductCategory[],
+    selectedBranches: parseArrayParam('branches') as StoreBranch[],
+    selectedBrands: parseArrayParam('brands'),
+    minPrice: parseNumberParam('minPrice'),
+    maxPrice: parseNumberParam('maxPrice'),
+    sortBy: (params.get('sort') as SortOption) || 'relevance',
+  };
+};
+
 const CatalogContext = createContext<CatalogContextType | undefined>(undefined);
 
 export const CatalogProvider: React.FC<{ children: ReactNode; initialQuery?: string }> = ({
   children,
   initialQuery = '',
 }) => {
-  // State Filter
-  const [filters, setFilters] = useState<FilterState>(() => ({
-    ...initialFilters,
-    searchQuery: initialQuery,
-  }));
+  // Inisialisasi State Filter langsung dari URL Query Parameters
+  const [filters, setFilters] = useState<FilterState>(() =>
+    parseFiltersFromURL(initialQuery)
+  );
+
+  // Sinkronkan setiap perubahan filter ke URL Query Parameters dengan hierarki: Search -> Filter -> Sort
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+
+    const currentParams = new URLSearchParams(window.location.search);
+    const orderedParams = new URLSearchParams();
+
+    // 1. SEARCH
+    if (filters.searchQuery.trim()) {
+      orderedParams.set('q', filters.searchQuery.trim());
+    }
+
+    // 2. FILTER
+    if (filters.selectedCategories.length > 0) {
+      orderedParams.set('categories', filters.selectedCategories.join(','));
+    }
+
+    if (filters.selectedBranches.length > 0) {
+      orderedParams.set('branches', filters.selectedBranches.join(','));
+    }
+
+    if (filters.selectedBrands.length > 0) {
+      orderedParams.set('brands', filters.selectedBrands.join(','));
+    }
+
+    if (filters.minPrice !== null) {
+      orderedParams.set('minPrice', String(filters.minPrice));
+    }
+
+    if (filters.maxPrice !== null) {
+      orderedParams.set('maxPrice', String(filters.maxPrice));
+    }
+
+    // 3. SORT
+    if (filters.sortBy && filters.sortBy !== 'relevance') {
+      orderedParams.set('sort', filters.sortBy);
+    }
+
+    // Pertahankan parameter lain di luar katalog jika ada (misalnya UTM/tracking)
+    const managedKeys = new Set([
+      'q',
+      'categories',
+      'branches',
+      'brands',
+      'minPrice',
+      'maxPrice',
+      'sort',
+    ]);
+    currentParams.forEach((value, key) => {
+      if (!managedKeys.has(key)) {
+        orderedParams.set(key, value);
+      }
+    });
+
+    const queryString = orderedParams.toString();
+    const newUrl = queryString
+      ? `${window.location.pathname}?${queryString}${window.location.hash}`
+      : `${window.location.pathname}${window.location.hash}`;
+
+    const currentUrl = `${window.location.pathname}${window.location.search}${window.location.hash}`;
+    if (newUrl !== currentUrl) {
+      window.history.replaceState(null, '', newUrl);
+    }
+  }, [filters]);
+
+  // Dengarkan tombol Back / Forward pada browser
+  useEffect(() => {
+    const handlePopState = () => {
+      setFilters(parseFiltersFromURL(initialQuery));
+      setCurrentPage(1);
+    };
+
+    window.addEventListener('popstate', handlePopState);
+    return () => window.removeEventListener('popstate', handlePopState);
+  }, [initialQuery]);
 
   // State Perbandingan (Compare IDs) dengan sinkronisasi sessionStorage
   const [compareIds, setCompareIds] = useState<number[]>(() => {
@@ -40,7 +150,7 @@ export const CatalogProvider: React.FC<{ children: ReactNode; initialQuery?: str
       if (stored) {
         const parsed = JSON.parse(stored);
         if (Array.isArray(parsed)) {
-          return parsed.slice(0, 3); // Pastikan tidak melebihi 3 item
+          return parsed.slice(0, 3);
         }
       }
     } catch {
@@ -49,7 +159,6 @@ export const CatalogProvider: React.FC<{ children: ReactNode; initialQuery?: str
     return [];
   });
 
-  // Simpan ke sessionStorage setiap kali compareIds berubah
   useEffect(() => {
     try {
       sessionStorage.setItem(STORAGE_KEY_COMPARE, JSON.stringify(compareIds));
@@ -70,7 +179,6 @@ export const CatalogProvider: React.FC<{ children: ReactNode; initialQuery?: str
     setToast(null);
   };
 
-  // Hilangkan toast otomatis setelah 3500ms
   useEffect(() => {
     if (!toast) return;
     const timer = setTimeout(() => {
@@ -185,7 +293,6 @@ export const CatalogProvider: React.FC<{ children: ReactNode; initialQuery?: str
   // Handler Compare (Maksimal 3 Produk)
   const addToCompare = (productId: number): boolean => {
     if (compareIds.includes(productId)) {
-      // Jika sudah ada, toggle off (hapus)
       setCompareIds((prev) => prev.filter((id) => id !== productId));
       return false;
     }
@@ -236,7 +343,7 @@ export const CatalogProvider: React.FC<{ children: ReactNode; initialQuery?: str
         showToast,
         dismissToast,
         setCurrentPage,
-        currentPage
+        currentPage,
       }}
     >
       {children}

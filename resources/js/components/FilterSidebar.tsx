@@ -77,18 +77,24 @@ export const FilterSidebar: React.FC = () => {
   useEffect(() => {
     const timer = setTimeout(() => {
       const parsedMin = localMinPrice ? parseInt(localMinPrice, 10) : null;
-      setMinPrice(!isNaN(parsedMin as number) ? parsedMin : null);
+      const normalizedMin = parsedMin !== null && !isNaN(parsedMin) ? parsedMin : null;
+      if (normalizedMin !== filters.minPrice) {
+        setMinPrice(normalizedMin);
+      }
     }, 300);
     return () => clearTimeout(timer);
-  }, [localMinPrice]);
+  }, [localMinPrice, filters.minPrice]);
 
   useEffect(() => {
     const timer = setTimeout(() => {
       const parsedMax = localMaxPrice ? parseInt(localMaxPrice, 10) : null;
-      setMaxPrice(!isNaN(parsedMax as number) ? parsedMax : null);
+      const normalizedMax = parsedMax !== null && !isNaN(parsedMax) ? parsedMax : null;
+      if (normalizedMax !== filters.maxPrice) {
+        setMaxPrice(normalizedMax);
+      }
     }, 300);
     return () => clearTimeout(timer);
-  }, [localMaxPrice]);
+  }, [localMaxPrice, filters.maxPrice]);
 
   // Validasi Konflik Harga (TC-05): minPrice > maxPrice
   const minVal = parseInt(localMinPrice, 10);

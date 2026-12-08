@@ -2,38 +2,25 @@
 
 Seluruh perubahan penting pada proyek **Calosa Laptop & Gadget Store (Web Catalog & Comparison Experience)** akan didokumentasikan dalam berkas ini. Format penulisan mengacu pada standar [Keep a Changelog](https://keepachangelog.com/id/1.0.0/).
 
----
-
-## [1.1.7] - 2026-12-08
-
-### Changes
-
-- Menghapus maze live website tracking snippet 
-- Menambahkan useberry live website tracking snippet untuk melakukan usability testing 
-
----
-
-## [1.1.6] - 2026-12-08
+## [1.1.4] - 2026-12-08
 
 ### Changes
 
 - Menambahkan maze live website tracking snippet untuk melakukan usability testing 
+- Menambahkan useberry live website tracking snippet untuk melakukan usability testing
+- Menambahkan url query parameters saat filter, search, maupun sort berubah
+- Menambahkan hierarki url query parameters: `search` -> `filter` -> `sort`   
+- Mengupdate `CHANGELOG.md` agar small changes tidak memiliki duplikasi di tanggal yang sama
+- Menghapus maze live website tracking snippet 
 
 ---
 
-## [1.1.5] - 2026-12-07
-
-### Changes
-
-- Menambahkan fitur pagination pada halaman katalog
-
----
-
-## [1.1.4] - 2026-12-07
+## [1.1.3] - 2026-12-07
 
 ### Changes
 
 - Menambahkan icon pada setiap tombol action menggunakan Lucide Icon
+- Menambahkan fitur pagination pada halaman katalog
 - Memperbaiki style CSS
   - Memperbaiki style tailwind css yang mengakibatkan warning
   - Meningkatkan ketebalan border
@@ -46,7 +33,7 @@ Seluruh perubahan penting pada proyek **Calosa Laptop & Gadget Store (Web Catalo
 
 ---
 
-## [1.1.3] - 2026-11-29
+## [1.1.2] - 2026-11-29
 
 ### Changes
 
@@ -54,14 +41,7 @@ Seluruh perubahan penting pada proyek **Calosa Laptop & Gadget Store (Web Catalo
   - Membuat file `.vercelignore`.
   - Membuat file `vercel.json`.
   - Membuat file `api/index.php`.
-
----
-
-## [1.1.2] - 2026-11-29
-
-### Added
-
-* **Laporan Hasil Overview Perbandingan (`hasil_laporan_overview_prd_skill.md`):**
+* Menambahkan **Laporan Hasil Overview Perbandingan (`hasil_laporan_overview_prd_skill.md`):**
   * Membuat dokumentasi laporan hasil overview.
 
 ---
@@ -71,13 +51,6 @@ Seluruh perubahan penting pada proyek **Calosa Laptop & Gadget Store (Web Catalo
 ### Changed
 * **Dataset Produk Statis (`resources/js/data/products.ts`):**
   * Memperbarui distribusi dataset menjadi **26 produk** yang mencakup seluruh 15 kategori baru sambil tetap mempertahankan skenario *edge case* (`imageUrl: null`, `warranty: null`, `description: null`).
-
-## [1.1.1] - 2026-11-28
-
-### Changed
-* **Dataset Produk Statis (`resources/js/data/products.ts`):**
-  * Memperbarui distribusi dataset menjadi **26 produk** yang mencakup seluruh 15 kategori baru sambil tetap mempertahankan skenario *edge case* (`imageUrl: null`, `warranty: null`, `description: null`).
-
 
 ---
 
