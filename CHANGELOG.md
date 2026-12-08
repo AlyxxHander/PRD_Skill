@@ -4,6 +4,23 @@ Seluruh perubahan penting pada proyek **Calosa Laptop & Gadget Store (Web Catalo
 
 ---
 
+## [1.1.7] - 2026-12-08
+
+### Changes
+
+- Menghapus maze live website tracking snippet 
+- Menambahkan useberry live website tracking snippet untuk melakukan usability testing 
+
+---
+
+## [1.1.6] - 2026-12-08
+
+### Changes
+
+- Menambahkan maze live website tracking snippet untuk melakukan usability testing 
+
+---
+
 ## [1.1.5] - 2026-12-07
 
 ### Changes
