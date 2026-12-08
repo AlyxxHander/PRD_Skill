@@ -11,6 +11,7 @@ Seluruh perubahan penting pada proyek **Calosa Laptop & Gadget Store (Web Catalo
 - Menambahkan url query parameters saat filter, search, maupun sort berubah
 - Menambahkan hierarki url query parameters: `search` -> `filter` -> `sort`   
 - Mengupdate `CHANGELOG.md` agar small changes tidak memiliki duplikasi di tanggal yang sama
+- Mengupdate `FilterSidebar.tsx` agar harga minimum dan maksimal diformat menggunakan thousands separator
 - Menghapus maze live website tracking snippet 
 
 ---

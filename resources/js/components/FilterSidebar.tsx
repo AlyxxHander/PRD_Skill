@@ -56,27 +56,41 @@ export const FilterSidebar: React.FC = () => {
   const categoryCounts = getCategoryCounts(PRODUCTS);
   const uniqueBrands = getUniqueBrands(PRODUCTS);
 
+  // Helper: Format string digit menjadi pemisah ribuan titik (10000000 -> 10.000.000)
+  const formatThousands = (val: string): string => {
+    const digits = val.replace(/\D/g, '');
+    if (!digits) return '';
+    // Hapus nol di depan kecuali jika nilainya memang '0'
+    const normalized = digits.replace(/^0+(?=\d)/, '');
+    return normalized.replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+  };
+
   // Input State Lokal untuk Debounce Harga (300ms)
   const [localMinPrice, setLocalMinPrice] = useState<string>(
-    filters.minPrice !== null ? String(filters.minPrice) : ''
+    filters.minPrice !== null ? formatThousands(String(filters.minPrice)) : ''
   );
   const [localMaxPrice, setLocalMaxPrice] = useState<string>(
-    filters.maxPrice !== null ? String(filters.maxPrice) : ''
+    filters.maxPrice !== null ? formatThousands(String(filters.maxPrice)) : ''
   );
 
-  // Sinkronkan kembali jika reset dari luar
+  // Sinkronkan kembali jika reset atau berubah dari luar (misal dari URL / filter chip)
   useEffect(() => {
-    setLocalMinPrice(filters.minPrice !== null ? String(filters.minPrice) : '');
+    setLocalMinPrice(
+      filters.minPrice !== null ? formatThousands(String(filters.minPrice)) : ''
+    );
   }, [filters.minPrice]);
 
   useEffect(() => {
-    setLocalMaxPrice(filters.maxPrice !== null ? String(filters.maxPrice) : '');
+    setLocalMaxPrice(
+      filters.maxPrice !== null ? formatThousands(String(filters.maxPrice)) : ''
+    );
   }, [filters.maxPrice]);
 
   // Efek Debounce 300ms untuk input harga
   useEffect(() => {
     const timer = setTimeout(() => {
-      const parsedMin = localMinPrice ? parseInt(localMinPrice, 10) : null;
+      const rawDigits = localMinPrice.replace(/\D/g, '');
+      const parsedMin = rawDigits ? parseInt(rawDigits, 10) : null;
       const normalizedMin = parsedMin !== null && !isNaN(parsedMin) ? parsedMin : null;
       if (normalizedMin !== filters.minPrice) {
         setMinPrice(normalizedMin);
@@ -87,7 +101,8 @@ export const FilterSidebar: React.FC = () => {
 
   useEffect(() => {
     const timer = setTimeout(() => {
-      const parsedMax = localMaxPrice ? parseInt(localMaxPrice, 10) : null;
+      const rawDigits = localMaxPrice.replace(/\D/g, '');
+      const parsedMax = rawDigits ? parseInt(rawDigits, 10) : null;
       const normalizedMax = parsedMax !== null && !isNaN(parsedMax) ? parsedMax : null;
       if (normalizedMax !== filters.maxPrice) {
         setMaxPrice(normalizedMax);
@@ -97,19 +112,17 @@ export const FilterSidebar: React.FC = () => {
   }, [localMaxPrice, filters.maxPrice]);
 
   // Validasi Konflik Harga (TC-05): minPrice > maxPrice
-  const minVal = parseInt(localMinPrice, 10);
-  const maxVal = parseInt(localMaxPrice, 10);
+  const minVal = parseInt(localMinPrice.replace(/\D/g, ''), 10);
+  const maxVal = parseInt(localMaxPrice.replace(/\D/g, ''), 10);
   const isPriceConflict = !isNaN(minVal) && !isNaN(maxVal) && minVal > maxVal;
 
   const handleSwapPrice = () => {
-    setLocalMinPrice(String(maxVal));
-    setLocalMaxPrice(String(minVal));
+    setLocalMinPrice(formatThousands(String(maxVal)));
+    setLocalMaxPrice(formatThousands(String(minVal)));
   };
 
   const handleNumericInput = (val: string, setter: (v: string) => void) => {
-    // Hanya simpan karakter digit
-    const cleaned = val.replace(/\D/g, '');
-    setter(cleaned);
+    setter(formatThousands(val));
   };
 
   const hasActiveFilter =
