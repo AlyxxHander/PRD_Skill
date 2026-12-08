@@ -60,9 +60,9 @@ const StoreLayoutContent: React.FC<{ children: ReactNode }> = ({ children }) => 
 
       {/* Footer Toko */}
       <footer className="w-full border-t-2 border-slate-300 bg-white py-6 mt-auto">
-        <div className="max-w-360 mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 gap-2">
+        <div className="max-w-360 mx-auto px-4 sm:px-6 lg:px-8 flex flex-col lg:flex-row items-center justify-between text-xs text-slate-500 gap-2">
           <p>© 2026 Calosa Laptop & Gadget Store. Katalog & Pengalaman Perbandingan Produk.</p>
-          <p>Malang Pusat • Malang Suhat • Surabaya Hi-Tech Mall</p>
+          <p>Jl. Mayjend Panjaitan No 6 Kota Malang</p>
         </div>
       </footer>
     </div>

@@ -167,7 +167,7 @@ export const CompareTable: React.FC<CompareTableProps> = ({ products }) => {
             {/* Isi Baris Komparasi */}
             <tbody className="divide-y divide-slate-100 text-xs">
               {/* 1. Baris Harga */}
-              <tr className={highlightDifferences && isPriceDifferent() ? 'bg-blue-200/40 font-semibold' : ''}>
+              <tr className={highlightDifferences && isPriceDifferent() ? 'bg-blue-200/40 font-semibold' : 'bg-white'}>
                 <td className="sticky left-0 bg-inherit p-4 font-bold text-slate-700 border-r border-slate-200">
                   Harga Toko
                 </td>
@@ -182,7 +182,7 @@ export const CompareTable: React.FC<CompareTableProps> = ({ products }) => {
               </tr>
 
               {/* 2. Baris Ketersediaan Cabang Toko */}
-              <tr>
+              <tr className="bg-white">
                 <td className="sticky left-0 bg-inherit p-4 font-bold text-slate-700 border-r border-slate-200">
                   Stok Cabang
                 </td>
@@ -202,7 +202,7 @@ export const CompareTable: React.FC<CompareTableProps> = ({ products }) => {
               </tr>
 
               {/* 3. Baris Garansi Resmi (Honest Missing-Data) */}
-              <tr className={highlightDifferences && isWarrantyDifferent() ? 'bg-blue-200/40 font-semibold' : ''}>
+              <tr className={highlightDifferences && isWarrantyDifferent() ? 'bg-blue-200/40 font-semibold' : 'bg-white'}>
                 <td className="sticky left-0 bg-inherit p-4 font-bold text-slate-700 border-r border-slate-200">
                   Jaminan Garansi
                 </td>
@@ -219,7 +219,7 @@ export const CompareTable: React.FC<CompareTableProps> = ({ products }) => {
               </tr>
 
               {/* 4. Baris Highlight Specs */}
-              <tr>
+              <tr className="bg-white">
                 <td className="sticky left-0 bg-inherit p-4 font-bold text-slate-700 border-r border-slate-200">
                   Highlight Utama
                 </td>
@@ -253,7 +253,7 @@ export const CompareTable: React.FC<CompareTableProps> = ({ products }) => {
                 const rowClass = highlightDifferences && different ? 'bg-blue-200/40' : '';
 
                 return (
-                  <tr key={key} className={rowClass}>
+                  <tr key={key} className={`${rowClass} bg-white`}>
                     <td className="sticky left-0 bg-inherit p-4 font-semibold text-slate-600 border-r border-slate-200">
                       {key}
                     </td>
