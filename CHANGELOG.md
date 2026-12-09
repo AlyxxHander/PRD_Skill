@@ -2,6 +2,17 @@
 
 Seluruh perubahan penting pada proyek **Calosa Laptop & Gadget Store (Web Catalog & Comparison Experience)** akan didokumentasikan dalam berkas ini. Format penulisan mengacu pada standar [Keep a Changelog](https://keepachangelog.com/id/1.0.0/).
 
+---
+
+## [1.2.1.1] - 2026-12-09
+
+### Changes
+
+- Mengubah filter state open menjadi false secara default.
+- Menambahkan tombol expand dan collapse pada filter sidebar.
+
+---
+
 ## [1.2.1] - 2026-12-08
 
 ### Changes

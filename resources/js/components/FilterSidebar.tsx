@@ -53,7 +53,7 @@ export const FilterSidebar: React.FC = () => {
   } = useCatalog();
 
   // State global dropdown untuk menampilkan/menyembunyikan seluruh filter
-  const [isOpen, setIsOpen] = useState<boolean>(true);
+  const [isOpen, setIsOpen] = useState<boolean>(false);
 
   // Hitung jumlah produk per kategori dari dataset
   const categoryCounts = getCategoryCounts(PRODUCTS);
@@ -215,7 +215,7 @@ export const FilterSidebar: React.FC = () => {
               <h4 className="text-xs font-bold text-slate-900 uppercase tracking-wider">
                 Kategori Produk
               </h4>
-              <div className="gap-1.5 grid grid-cols-2 pl-1">
+              <div className="gap-1.5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 pl-1">
                 {CATEGORIES.map((cat) => {
                   const isChecked = filters.selectedCategories.includes(cat);
                   const count = categoryCounts[cat] || 0;
